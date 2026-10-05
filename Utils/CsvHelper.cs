@@ -20,8 +20,6 @@ public class CsvHelper : IDisposable
         _stream.WriteLine(string.Join(_separator, headers));
     }
 
-    public void Dispose() => _stream.Dispose();
-
     public void WriteElement(ParametersTable paramsTable)
     {
         string[] start = [paramsTable.ModelName, paramsTable.ElementId.ToString()];
@@ -37,8 +35,6 @@ public class CsvHelper : IDisposable
         _stream.WriteLine($"{modelName}{_separator}{worksetName}");
     }
 
-    public void Flush()
-    {
-        _stream.Flush();
-    }
+    public void Flush() => _stream.Flush();
+    public void Dispose() => _stream.Dispose();
 }

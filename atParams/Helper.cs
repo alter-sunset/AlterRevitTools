@@ -21,7 +21,7 @@ public class Helper(string file, Application app, IConfigParams config, CsvHelpe
 
         if (!File.Exists(file))
         {
-            logger.Error($"File {file} not found.");
+            logger.Error($"File {FileName} not found.");
             return;
         }
 
