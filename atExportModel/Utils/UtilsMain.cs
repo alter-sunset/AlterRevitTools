@@ -30,20 +30,20 @@ public static class UtilsMain
             return;
         }
 
-        // Open model
+        // 2. Open model
         using Document doc = DocumentExtensions.OpenDocument(config.FileName, app, out bool isWorkshared);
         if (doc is null) return;
 
         string modelName = doc.Title.RemoveDetach();
 
-        // Export NWC
+        // 3. Export NWC
         if (config.ExportNWC)
         {
             using NavisworksExportOptions options = UtilsNWC.GetNWCExportOptions(config, doc);
             doc.Export(config.FolderPathNWC, modelName, options);
         }
 
-        // Export ifc and rollback transaction
+        // 4. Export IFC and rollback transaction
         if (config.ExportIFC)
         {
             using Transaction tr = new(doc);
@@ -55,9 +55,10 @@ public static class UtilsMain
             tr.RollBack();
         }
 
+        // 5. Export RVT
         if (config.ExportRVT)
         {
-            // Clean
+            // 6. Clean
             if (config.CleanModel)
             {
                 UtilsRVT.CleanTheModel(doc, config.ConfigClean);
