@@ -47,6 +47,7 @@ public class Command : IExternalCommand
 
             ModelPath newMPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(pair.Value);
             doc.SaveAs(newMPath, saveAsOptions);
+            doc.Close();
         }
 
         errorSuppressor.Dispose();
