@@ -1,4 +1,5 @@
 ﻿using System.IO;
+using AlterTools.Utils.Extensions;
 
 namespace AlterTools.Utils;
 
@@ -26,7 +27,8 @@ public class CsvHelper : IDisposable
         IEnumerable<string> line = start.Concat(
             paramsTable.Parameters
                 .Values
-                .Select(v => v.Replace(Environment.NewLine, " ")));
+                .Select(v => v.Replace(Environment.NewLine, " "))
+                .Select(v => v.ReplaceLineEndingWithTab()));
         _stream.WriteLine(string.Join(_separator, line));
     }
 

@@ -27,4 +27,11 @@ public static class StringsExtensions
             .Where(file => !string.IsNullOrWhiteSpace(file)
                            && Path.GetExtension(file) == ".rvt");
     }
+
+    public static string ReplaceLineEndingWithTab(this string line)
+    {
+        return line.Replace("\r\n", "\t")
+            .Replace("\n", "\t")
+            .Replace("\r", "\t");
+    }
 }
