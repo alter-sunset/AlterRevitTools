@@ -563,4 +563,19 @@ RS links</value>
     <data name="InvalidConfigFile" xml:space="preserve">
         <value>Invalid config file!</value>
     </data>
+    <data name="ProvidePathToExport" xml:space="preserve">
+        <value>Provide path to export {0}</value>
+    </data>
+    <data name="ProvideValidPathToExport" xml:space="preserve">
+        <value>Provide valid path to export {0}</value>
+    </data>
+    <data name="MissingFolderQuestion" xml:space="preserve">
+        <value>There's no such folder for {0} export. Should I create one?</value>
+    </data>
+    <data name="InvalidPathTitle" xml:space="preserve">
+        <value>Invalid {0} path</value>
+    </data>
+    <data name="NoCake" xml:space="preserve">
+        <value>Then no cake for you.</value>
+    </data>
 </root>

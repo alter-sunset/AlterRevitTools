@@ -29,21 +29,21 @@ public static class VmHelper
     {
         if (string.IsNullOrWhiteSpace(field))
         {
-            MessageBox.Show($"Provide path to export {name}");
+            MessageBox.Show(string.Format(Resources.Strings.ProvidePathToExport, name));
             return false;
         }
 
         if (!IsValidPath(field))
         {
-            MessageBox.Show($"Provide valid path to export {name}");
+            MessageBox.Show(string.Format(Resources.Strings.ProvideValidPathToExport, name));
             return false;
         }
 
         if (Directory.Exists(field)) return true;
 
         MessageBoxResult errorResult = MessageBox.Show(
-            $"There's no such folder for {name} export. Should I create one?",
-            $"Invalid {name} path",
+            string.Format(Resources.Strings.MissingFolderQuestion, name),
+            string.Format(Resources.Strings.InvalidPathTitle, name),
             MessageBoxButton.YesNo);
         if (errorResult is MessageBoxResult.Yes)
         {
@@ -51,7 +51,7 @@ public static class VmHelper
             return true;
         }
 
-        MessageBox.Show("Then no cake for you.");
+        MessageBox.Show(Resources.Strings.NoCake);
         return false;
     }
 

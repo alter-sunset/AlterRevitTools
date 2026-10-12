@@ -557,4 +557,19 @@ Revit ссылок</value>
     <data name="InvalidConfigFile" xml:space="preserve">
         <value>Неверный файл конфигурации!</value>
     </data>
+    <data name="ProvidePathToExport" xml:space="preserve">
+        <value>Укажите путь для экспорта {0}</value>
+    </data>
+    <data name="ProvideValidPathToExport" xml:space="preserve">
+        <value>Укажите корректный путь для экспорта {0}</value>
+    </data>
+    <data name="MissingFolderQuestion" xml:space="preserve">
+        <value>Папка для экспорта {0} не существует. Создать её?</value>
+    </data>
+    <data name="InvalidPathTitle" xml:space="preserve">
+        <value>Некорректный путь {0}</value>
+    </data>
+    <data name="NoCake" xml:space="preserve">
+        <value>Тогда торта не будет.</value>
+    </data>
 </root>

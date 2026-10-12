@@ -950,6 +950,15 @@ namespace AlterTools.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Invalid {0} path.
+        /// </summary>
+        public static string InvalidPathTitle {
+            get {
+                return ResourceManager.GetString("InvalidPathTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Legends.
         /// </summary>
         public static string Legends {
@@ -1058,6 +1067,15 @@ namespace AlterTools.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to There&apos;s no such folder for {0} export. Should I create one?.
+        /// </summary>
+        public static string MissingFolderQuestion {
+            get {
+                return ResourceManager.GetString("MissingFolderQuestion", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Model.
         /// </summary>
         public static string Model {
@@ -1072,6 +1090,15 @@ namespace AlterTools.Resources {
         public static string ModelsExport {
             get {
                 return ResourceManager.GetString("ModelsExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Then no cake for you..
+        /// </summary>
+        public static string NoCake {
+            get {
+                return ResourceManager.GetString("NoCake", resourceCulture);
             }
         }
         
@@ -1180,6 +1207,24 @@ namespace AlterTools.Resources {
         public static string ProvideFilesError {
             get {
                 return ResourceManager.GetString("ProvideFilesError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Provide path to export {0}.
+        /// </summary>
+        public static string ProvidePathToExport {
+            get {
+                return ResourceManager.GetString("ProvidePathToExport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Provide valid path to export {0}.
+        /// </summary>
+        public static string ProvideValidPathToExport {
+            get {
+                return ResourceManager.GetString("ProvideValidPathToExport", resourceCulture);
             }
         }
         
