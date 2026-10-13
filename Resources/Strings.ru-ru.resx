@@ -572,4 +572,19 @@ Revit ссылок</value>
     <data name="NoCake" xml:space="preserve">
         <value>Тогда торта не будет.</value>
     </data>
+    <data name="ExportFinished" xml:space="preserve">
+        <value>Экспорт завершён.</value>
+    </data>
+    <data name="FileNotFound" xml:space="preserve">
+        <value>Файл {0} не найден.</value>
+    </data>
+    <data name="CantOpenDoc" xml:space="preserve">
+        <value>Не могу открыть модель {0}.</value>
+    </data>
+    <data name="CantFindView" xml:space="preserve">
+        <value>Не могу найти вид {0}.</value>
+    </data>
+    <data name="ErrorOnFile" xml:space="preserve">
+        <value>Ошибка с файлом {0}. {1}</value>
+    </data>
 </root>

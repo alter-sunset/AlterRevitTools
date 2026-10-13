@@ -24,25 +24,13 @@ public static class DocumentExtensions
                     ? TransmissionData.ReadTransmissionData(modelPath)
                     : null;
 
-            // bool transmitted = trData is { IsTransmitted: true };
+            WorksetConfiguration worksetConfiguration = !isWorkshared
+                ? null
+                : new WorksetConfiguration(WorksetConfigurationOption.OpenAllWorksets);
 
-            WorksetConfiguration worksetConfiguration;
-
-            if (!isWorkshared)
-            {
-                worksetConfiguration = null;
-            }
-            // else if (!transmitted && iConfig.WorksetPrefixes.Length != 0)
-            // {
-            //     worksetConfiguration = modelPath.CloseWorksets(app, iConfig.WorksetPrefixes);
-            // } // need to add worksetClosing method or smthng
-            else
-            {
-                worksetConfiguration = new WorksetConfiguration();
-            }
-
-            if (worksetConfiguration is null) return app.OpenDocumentFile(file);
-            return modelPath.OpenDetached(app, worksetConfiguration);
+            return worksetConfiguration is null
+                ? app.OpenDocumentFile(file)
+                : modelPath.OpenDetached(app, worksetConfiguration);
         }
         catch
         {
@@ -409,7 +397,7 @@ public static class DocumentExtensions
     {
         return
         [
-            ..GetUnusedAssets(doc, "GetUnusedAppearances")
+            .. GetUnusedAssets(doc, "GetUnusedAppearances")
                 .Concat(GetUnusedAssets(doc, "GetUnusedFamilies"))
                 .Concat(GetUnusedAssets(doc, "GetUnusedImportCategories"))
                 .Concat(GetUnusedAssets(doc, "GetUnusedLinkSymbols"))

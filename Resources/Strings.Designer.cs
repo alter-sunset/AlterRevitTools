@@ -123,6 +123,24 @@ namespace AlterTools.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Can&apos;t find view {0}..
+        /// </summary>
+        public static string CantFindView {
+            get {
+                return ResourceManager.GetString("CantFindView", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Can&apos;t open document {0}..
+        /// </summary>
+        public static string CantOpenDoc {
+            get {
+                return ResourceManager.GetString("CantOpenDoc", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Ceiling plans.
         /// </summary>
         public static string CeilingPlans {
@@ -590,6 +608,15 @@ namespace AlterTools.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Error on file {0}. {1}.
+        /// </summary>
+        public static string ErrorOnFile {
+            get {
+                return ResourceManager.GetString("ErrorOnFile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to errors..
         /// </summary>
         public static string Errors {
@@ -649,6 +676,15 @@ namespace AlterTools.Resources {
         public static string ExportEntireModel {
             get {
                 return ResourceManager.GetString("ExportEntireModel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Export finished..
+        /// </summary>
+        public static string ExportFinished {
+            get {
+                return ResourceManager.GetString("ExportFinished", resourceCulture);
             }
         }
         
@@ -775,6 +811,15 @@ namespace AlterTools.Resources {
         public static string FacetingFactor {
             get {
                 return ResourceManager.GetString("FacetingFactor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to File {0} not found..
+        /// </summary>
+        public static string FileNotFound {
+            get {
+                return ResourceManager.GetString("FileNotFound", resourceCulture);
             }
         }
         

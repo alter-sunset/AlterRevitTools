@@ -16,13 +16,17 @@ public static class VmHelper
         using FolderBrowserDialog folderBrowserDialog = new();
         folderBrowserDialog.SelectedPath = currentPath;
 
-        return folderBrowserDialog.ShowDialog() is DialogResult.OK ? folderBrowserDialog.SelectedPath : currentPath;
+        return folderBrowserDialog.ShowDialog() is DialogResult.OK
+            ? folderBrowserDialog.SelectedPath
+            : currentPath;
     }
 
     public static string BrowseFile(string filePath)
     {
         using OpenFileDialog openFileDialog = DialogType.SingleText.OpenFileDialog();
-        return openFileDialog.ShowDialog() is not DialogResult.OK ? filePath : openFileDialog.FileName;
+        return openFileDialog.ShowDialog() is DialogResult.OK
+            ? openFileDialog.FileName
+            : filePath;
     }
 
     public static bool ValidateField(string field, string name)

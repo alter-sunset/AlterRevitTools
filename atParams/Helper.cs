@@ -21,7 +21,7 @@ public class Helper(string file, Application app, IConfigParams config, CsvHelpe
 
         if (!File.Exists(file))
         {
-            logger.Error($"File {FileName} not found.");
+            logger.Error(string.Format(Resources.Strings.FileNotFound, FileName));
             return;
         }
 
@@ -30,7 +30,7 @@ public class Helper(string file, Application app, IConfigParams config, CsvHelpe
             using Document doc = app.OpenDocument(file, out _);
             if (doc is null)
             {
-                logger.Error($"Can't open document {FileName}.");
+                logger.Error(string.Format(Resources.Strings.CantOpenDoc, FileName));
                 return;
             }
 
@@ -44,7 +44,7 @@ public class Helper(string file, Application app, IConfigParams config, CsvHelpe
                     v.Name.Equals(_viewName, StringComparison.OrdinalIgnoreCase));
             if (targetView is null)
             {
-                logger.Error($"Can't find view {_viewName}.");
+                logger.Error(string.Format(Resources.Strings.CantFindView, _viewName));
                 return;
             }
 
@@ -68,12 +68,12 @@ public class Helper(string file, Application app, IConfigParams config, CsvHelpe
 
             doc.Close(false);
 
-            logger.Success("Export finished.");
+            logger.Success(Resources.Strings.ExportFinished);
             logger.TimeForFile(startTime);
         }
         catch (Exception ex)
         {
-            logger.Error($"Some kind of error on file {FileName}. {ex.Message}");
+            logger.Error(string.Format(Resources.Strings.ErrorOnFile, FileName, ex.Message));
         }
 
         logger.LineBreak();
