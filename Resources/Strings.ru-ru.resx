@@ -587,4 +587,10 @@ Revit ссылок</value>
     <data name="ErrorOnFile" xml:space="preserve">
         <value>Ошибка с файлом {0}. {1}</value>
     </data>
+    <data name="RemoveViewsNotOnSheets" xml:space="preserve">
+        <value>Удалить виды не размещённые на листах.</value>
+    </data>
+    <data name="ErrorSavedInLaterVer" xml:space="preserve">
+        <value>ОШИБКА: Модель сохранена в более поздней версии Revit ({0})</value>
+    </data>
 </root>

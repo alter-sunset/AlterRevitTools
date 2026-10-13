@@ -113,7 +113,7 @@ public static class UtilsRVT
 
     private static void RemoveViewsNotOnSheets(Document doc, ConfigRemoveViews config)
     {
-        using Transaction tr = new(doc, "Remove Views Not On Sheets");
+        using Transaction tr = new(doc, Resources.Strings.RemoveViewsNotOnSheets);
         tr.Start();
 
         // Get all views that are currently placed on sheets.

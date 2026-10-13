@@ -22,7 +22,7 @@ public class Command : IExternalCommand
         }
 
         using SaveFileDialog saveFileDialog = new();
-        saveFileDialog.FileName = "ParametersExport";
+        saveFileDialog.FileName = "WorksetsExport";
         saveFileDialog.DefaultExt = ".csv";
         saveFileDialog.Filter = Strings.FilterCsv;
         if (saveFileDialog.ShowDialog() is not DialogResult.OK)
@@ -50,7 +50,8 @@ public class Command : IExternalCommand
 
             if (info.IsSavedInLaterVersion)
             {
-                csvHelper.WriteWorkset(Path.GetFileName(file), "ERROR: Saved in later Revit version");
+                csvHelper.WriteWorkset(Path.GetFileName(file),
+                    string.Format(Strings.ErrorSavedInLaterVer, info.LatestCentralVersion));
                 continue;
             }
 

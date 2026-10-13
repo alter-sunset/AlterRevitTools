@@ -626,6 +626,15 @@ namespace AlterTools.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to ERROR: Saved in later Revit version ({0}).
+        /// </summary>
+        public static string ErrorSavedInLaterVer {
+            get {
+                return ResourceManager.GetString("ErrorSavedInLaterVer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Export.
         /// </summary>
         public static string Export {
@@ -1369,6 +1378,15 @@ namespace AlterTools.Resources {
         public static string RemoveViews {
             get {
                 return ResourceManager.GetString("RemoveViews", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Remove views not on sheets.
+        /// </summary>
+        public static string RemoveViewsNotOnSheets {
+            get {
+                return ResourceManager.GetString("RemoveViewsNotOnSheets", resourceCulture);
             }
         }
         

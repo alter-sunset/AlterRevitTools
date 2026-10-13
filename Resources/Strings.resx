@@ -593,4 +593,10 @@ RS links</value>
     <data name="ErrorOnFile" xml:space="preserve">
         <value>Error on file {0}. {1}</value>
     </data>
+    <data name="RemoveViewsNotOnSheets" xml:space="preserve">
+        <value>Remove views not on sheets</value>
+    </data>
+    <data name="ErrorSavedInLaterVer" xml:space="preserve">
+        <value>ERROR: Saved in later Revit version ({0})</value>
+    </data>
 </root>

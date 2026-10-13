@@ -1,5 +1,3 @@
-using System.IO;
-using System.Windows.Shapes;
 using AlterTools.Resources;
 using AlterTools.Utils;
 using AlterTools.Utils.Logger;
