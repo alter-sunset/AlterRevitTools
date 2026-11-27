@@ -599,4 +599,7 @@ RS links</value>
     <data name="ErrorSavedInLaterVer" xml:space="preserve">
         <value>ERROR: Saved in later Revit version ({0})</value>
     </data>
+    <data name="FolderDWG" xml:space="preserve">
+        <value>DWG Folder</value>
+    </data>
 </root>

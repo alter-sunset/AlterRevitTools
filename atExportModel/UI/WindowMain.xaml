@@ -8,7 +8,7 @@
         xmlns:enums="clr-namespace:AlterTools.atExportModel.Enums"
         mc:Ignorable="d"
         Title="{x:Static resx:Strings.ModelsExport}"
-        Height="600"
+        Height="700"
         Width="900"
         ResizeMode="NoResize">
     <Window.InputBindings>
@@ -27,7 +27,8 @@
             <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
-            <RowDefinition Height="210" />
+            <RowDefinition Height="260" />
+            <RowDefinition Height="50" />
             <RowDefinition Height="*" />
             <RowDefinition Height="50" />
         </Grid.RowDefinitions>
@@ -48,6 +49,7 @@
                     <ColumnDefinition Width="*" />
                 </Grid.ColumnDefinitions>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -149,6 +151,15 @@
                     Content="{x:Static resx:Strings.CleanSettings}"
                     Command="{Binding SettingsCleanCommand}"
                     IsEnabled="{Binding IsChecked, ElementName=CleanCheckBox}" />
+
+                <CheckBox
+                    x:Name="DwgCheckBox"
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    Content="DWG"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    IsChecked="{Binding ExportDWG}" />
             </Grid>
         </GroupBox>
 
@@ -159,6 +170,7 @@
             Background="WhiteSmoke">
             <Grid>
                 <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
                     <RowDefinition Height="*" />
@@ -269,12 +281,53 @@
                     Content="{x:Static resx:Strings.Browse}"
                     Command="{Binding BrowseFolderRVTCommand}"
                     IsEnabled="{Binding ExportRVT}" />
+
+                <TextBlock
+                    Grid.Row="4"
+                    Grid.Column="0"
+                    HorizontalAlignment="Left"
+                    VerticalAlignment="Center"
+                    Margin="10"
+                    Text="{x:Static resx:Strings.FolderDWG}" />
+                <TextBox
+                    Grid.Row="4"
+                    Grid.Column="1"
+                    Margin="10"
+                    Height="25"
+                    VerticalAlignment="Center"
+                    VerticalContentAlignment="Center"
+                    Text="{Binding FolderPathDWG}"
+                    IsEnabled="{Binding ExportDWG}" />
+                <Button
+                    Grid.Row="4"
+                    Grid.Column="2"
+                    Height="25"
+                    Width="100"
+                    Content="{x:Static resx:Strings.Browse}"
+                    Command="{Binding BrowseFolderDWGCommand}"
+                    IsEnabled="{Binding ExportDWG}" />
             </Grid>
         </GroupBox>
+        <TextBlock
+            Grid.Row="1"
+            Grid.Column="0"
+            HorizontalAlignment="Left"
+            VerticalAlignment="Center"
+            Margin="10"
+            Text="{x:Static resx:Strings.WorksetPrefixes}" />
+        <TextBox
+            Grid.Row="1"
+            Grid.Column="1"
+            Margin="-100, 10, 10, 10"
+            Height="25"
+            VerticalAlignment="Center"
+            VerticalContentAlignment="Center"
+            Text="{Binding WorksetPrefix}"
+            ToolTip="{x:Static resx:Strings.WorksetPrefixesToolTip}" />
 
         <ListBox
             x:Name="FilesListBox"
-            Grid.Row="1"
+            Grid.Row="2"
             Grid.Column="0"
             Grid.ColumnSpan="2"
             Margin="10 "
@@ -282,7 +335,7 @@
             SelectionMode="Extended" />
 
         <Grid
-            Grid.Row="2"
+            Grid.Row="3"
             Grid.Column="0"
             Grid.ColumnSpan="2"
             Margin="10 0 0 10">

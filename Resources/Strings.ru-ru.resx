@@ -593,4 +593,7 @@ Revit ссылок</value>
     <data name="ErrorSavedInLaterVer" xml:space="preserve">
         <value>ОШИБКА: Модель сохранена в более поздней версии Revit ({0})</value>
     </data>
+    <data name="FolderDWG" xml:space="preserve">
+        <value>Папка DWG</value>
+    </data>
 </root>

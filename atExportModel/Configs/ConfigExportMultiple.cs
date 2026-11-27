@@ -15,10 +15,14 @@ public class ConfigExportMultiple : IConfigExportMultiple
     public ConfigIFCAdd ConfigIFCAdditionalFields { get; set; }
     public bool CleanModel { get; set; }
     public ConfigClean ConfigClean { get; set; }
+    public bool ExportDWG { get; set; }
     public string ViewName { get; set; }
     public string FolderPathRVT { get; set; }
     public string FolderPathNWC { get; set; }
     public string FolderPathIFC { get; set; }
+    public string FolderPathDWG { get; set; }
+    public string WorksetPrefix { get; set; }
+    public string[] WorksetsPrefixes => WorksetPrefix.Split(';').Select(w => w.Trim()).ToArray();
     public ObservableCollection<string> InputFiles { get; set; }
 
     public ConfigExportMultiple()
@@ -36,10 +40,13 @@ public class ConfigExportMultiple : IConfigExportMultiple
         ConfigIFCAdditionalFields = parent.ConfigIFCAdditionalFields;
         CleanModel = parent.CleanModel;
         ConfigClean = parent.ConfigClean;
+        ExportDWG = parent.ExportDWG;
         ViewName = parent.ViewName;
         FolderPathRVT = parent.FolderPathRVT;
         FolderPathNWC = parent.FolderPathNWC;
         FolderPathIFC = parent.FolderPathIFC;
+        FolderPathDWG = parent.FolderPathDWG;
+        WorksetPrefix = parent.WorksetPrefix;
         InputFiles = parent.InputFiles;
     }
 }

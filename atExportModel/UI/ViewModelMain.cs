@@ -19,6 +19,7 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
     private bool _exportIFC;
     private bool _exportRVT;
     private bool _cleanModel;
+    private bool _exportDWG;
 
     private RvtExportMode _rvtExportMode = RvtExportMode.Transmit;
 
@@ -34,6 +35,7 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
     private RelayCommand _browseNWCFolderCommand;
     private RelayCommand _browseIFCFolderCommand;
     private RelayCommand _browseRVTFolderCommand;
+    private RelayCommand _browseDWGFolderCommand;
 
     private RelayCommand _loadCommand;
     private RelayCommand _importCommand;
@@ -42,10 +44,12 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
     private RelayCommand _executeCommand;
 
     private string _viewName = "Navisworks";
+    private string _worksetPrefix = string.Empty;
 
     private string _folderPathIFC = string.Empty;
     private string _folderPathNWC = string.Empty;
     private string _folderPathRVT = string.Empty;
+    private string _folderPathDWG = string.Empty;
 
     private ObservableCollection<string> _inputFiles = [];
 
@@ -75,6 +79,7 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
     public RelayCommand BrowseFolderNWCCommand => _browseNWCFolderCommand ??= new RelayCommand(_ => BrowseFolderNWC());
     public RelayCommand BrowseFolderIFCCommand => _browseIFCFolderCommand ??= new RelayCommand(_ => BrowseFolderIFC());
     public RelayCommand BrowseFolderRVTCommand => _browseRVTFolderCommand ??= new RelayCommand(_ => BrowseFolderRVT());
+    public RelayCommand BrowseFolderDWGCommand => _browseDWGFolderCommand ??= new RelayCommand(_ => BrowseFolderDWG());
 
     public RelayCommand LoadCommand => _loadCommand ??= new RelayCommand(_ => Load());
     public RelayCommand ImportCommand => _importCommand ??= new RelayCommand(_ => ImportConfig());
@@ -161,6 +166,12 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
         }
     }
 
+    public bool ExportDWG
+    {
+        get => _exportDWG;
+        set => SetProperty(ref _exportDWG, value);
+    }
+
     public string ViewName
     {
         get => _viewName;
@@ -184,6 +195,20 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
         get => _folderPathIFC;
         set => SetProperty(ref _folderPathIFC, value);
     }
+
+    public string FolderPathDWG
+    {
+        get => _folderPathDWG;
+        set => SetProperty(ref _folderPathDWG, value);
+    }
+
+    public string WorksetPrefix
+    {
+        get => _worksetPrefix;
+        set => SetProperty(ref _worksetPrefix, value);
+    }
+
+    public string[] WorksetsPrefixes => WorksetPrefix.Split(';').Select(w => w.Trim()).ToArray();
 
     public ObservableCollection<string> InputFiles
     {
@@ -222,6 +247,11 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
     private void BrowseFolderRVT()
     {
         FolderPathRVT = VmHelper.BrowseFolder(FolderPathRVT);
+    }
+
+    private void BrowseFolderDWG()
+    {
+        FolderPathDWG = VmHelper.BrowseFolder(FolderPathDWG);
     }
 
     private void Load()
@@ -281,6 +311,10 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
         CleanModel = config.CleanModel;
         ConfigClean = config.ConfigClean;
 
+        // DWG Export Settings
+        ExportDWG = config.ExportDWG;
+        FolderPathDWG = config.FolderPathDWG;
+
         // General Settings
         ViewName = config.ViewName;
 
@@ -329,7 +363,7 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
             return false;
         }
 
-        if (!_exportNWC && !_exportIFC && !_exportRVT)
+        if (!_exportNWC && !_exportIFC && !_exportRVT && !_exportDWG)
         {
             MessageBox.Show(Strings.SelectExportModeError);
             return false;
@@ -338,6 +372,7 @@ public class ViewModelMain : NotifyPropertyChanged, IConfigExportMultiple
         if (_exportNWC && !VmHelper.ValidateField(FolderPathNWC, "NWC")) return false;
         if (_exportIFC && !VmHelper.ValidateField(FolderPathIFC, "IFC")) return false;
         if (_exportRVT && !VmHelper.ValidateField(FolderPathRVT, "RVT")) return false;
+        if (_exportDWG && !VmHelper.ValidateField(FolderPathDWG, "DWG")) return false;
 
         return true;
     }

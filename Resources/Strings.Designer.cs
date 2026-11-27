@@ -905,6 +905,15 @@ namespace AlterTools.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to DWG Folder.
+        /// </summary>
+        public static string FolderDWG {
+            get {
+                return ResourceManager.GetString("FolderDWG", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IFC Folder.
         /// </summary>
         public static string FolderIFC {

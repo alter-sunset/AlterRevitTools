@@ -14,6 +14,7 @@ public static class UtilsMain
         bool dontOpen = !config.ExportNWC &&
                         !config.ExportIFC &&
                         !config.CleanModel &&
+                        !config.ExportDWG &&
                         config.ExportRVT &&
                         config.RvtExportMode == RvtExportMode.Transmit;
 
@@ -39,6 +40,7 @@ public static class UtilsMain
         // 3. Export NWC
         if (config.ExportNWC)
         {
+            // TODO: might need to open all worksets in cases of export with links
             using NavisworksExportOptions options = UtilsNWC.GetNWCExportOptions(config, doc);
             doc.Export(config.FolderPathNWC, modelName, options);
         }
@@ -55,10 +57,30 @@ public static class UtilsMain
             tr.RollBack();
         }
 
-        // 5. Export RVT
+        // 5. Export DWG
+        if (config.ExportDWG)
+        {
+            View3D view = new FilteredElementCollector(doc)
+                .OfClass(typeof(View3D))
+                .Cast<View3D>()
+                .FirstOrDefault(el => el.Name == config.ViewName && !((View3D)el).IsTemplate);
+
+            if (view is null)
+                throw new InvalidOperationException($"3D view '{config.ViewName}' was not found in '{doc.Title}'.");
+
+            if (!view.CanBePrinted)
+                throw new InvalidOperationException($"3D view '{view.Name}' cannot be exported.");
+
+            using DWGExportOptions options = new();
+            options.ExportOfSolids = SolidGeometry.ACIS;
+            if (!doc.Export(config.FolderPathDWG, modelName, [view.Id], options))
+                throw new InvalidOperationException($"DWG export failed for '{doc.Title}'.");
+        }
+
+        // 6. Export RVT
         if (config.ExportRVT)
         {
-            // 6. Clean
+            // 7. Clean
             if (config.CleanModel)
             {
                 UtilsRVT.CleanTheModel(doc, config.ConfigClean);
