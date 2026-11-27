@@ -116,6 +116,7 @@
     <ItemGroup>
         <PackageReference Include="Nice3point.Revit.Api.RevitAPI" Version="$(RevitVersion).*"/>
         <PackageReference Include="Nice3point.Revit.Api.RevitAPIUI" Version="$(RevitVersion).*"/>
+        <PackageReference Include="OpenMcdf" Version="3.4.0"/>
     </ItemGroup>
 
     <!-- Condition-based JSON packaging setup -->

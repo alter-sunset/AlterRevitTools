@@ -11,7 +11,7 @@ namespace AlterTools.Utils.Extensions;
 
 public static class DocumentExtensions
 {
-    public static Document OpenDocument(string file, Application app, out bool isWorkshared)
+    public static Document OpenDocument(string file, Application app, out bool isWorkshared, params string[] prefixes)
     {
         try
         {
@@ -19,14 +19,12 @@ public static class DocumentExtensions
             isWorkshared = fileInfo.IsWorkshared;
             using ModelPath modelPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(file);
 
-            using TransmissionData trData =
-                File.Exists(fileInfo.CentralPath) // ensure that central model exists and reachable
-                    ? TransmissionData.ReadTransmissionData(modelPath)
-                    : null;
+            // ensure that central model exists and reachable
+            bool centralPathAvailable = File.Exists(fileInfo.CentralPath);
 
             WorksetConfiguration worksetConfiguration = !isWorkshared
                 ? null
-                : new WorksetConfiguration(WorksetConfigurationOption.OpenAllWorksets);
+                : modelPath.CloseWorksets(app, centralPathAvailable, prefixes);
 
             return worksetConfiguration is null
                 ? app.OpenDocumentFile(file)

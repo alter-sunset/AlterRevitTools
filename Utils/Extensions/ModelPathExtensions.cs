@@ -48,19 +48,20 @@ public static class ModelPathExtensions
     /// <summary>
     ///     Get WorksetConfiguration with closed worksets that match given prefixes
     /// </summary>
-    public static WorksetConfiguration CloseWorksets(this ModelPath modelPath, Application app,
+    public static WorksetConfiguration CloseWorksets(this ModelPath modelPath,
+        Application app,
+        bool centralPathAvailable,
         params string[] prefixes)
     {
-        if (prefixes is null || prefixes.Length == 0)
+        if (prefixes is null || prefixes.Length == 0 || app is null)
         {
             return new WorksetConfiguration(WorksetConfigurationOption.OpenAllWorksets);
         }
 
-        // problem occurs if centralModel can't be found
-        try
-        {
-            WorksetConfiguration worksetConfiguration = new(WorksetConfigurationOption.CloseAllWorksets);
+        WorksetConfiguration worksetConfiguration = new(WorksetConfigurationOption.CloseAllWorksets);
 
+        if (centralPathAvailable)
+        {
             IList<WorksetId> worksetIds = WorksharingUtils.GetUserWorksetInfo(modelPath)
                 .Where(wp => !prefixes.Any(wp.Name.StartsWith))
                 .Select(wp => wp.Id)
@@ -70,28 +71,15 @@ public static class ModelPathExtensions
 
             return worksetConfiguration;
         }
-        catch
-        {
-            if (app is null) return new WorksetConfiguration(WorksetConfigurationOption.OpenAllWorksets);
-            // open document in advance with all worksets closed, obtain desired ids and pass them into config
-            using WorksetConfiguration config = new(WorksetConfigurationOption.CloseAllWorksets);
 
-            using Document doc = modelPath.OpenDetached(app, config);
+        string filePath = ModelPathUtils.ConvertModelPathToUserVisiblePath(modelPath);
+        List<WorksetId> idsToOpen = WorksetPreviewReader.ReadUserWorksets(filePath)
+            .Where(wp => prefixes.Any(p => !wp.Name.StartsWith(p)))
+            .Select(wp => new WorksetId(wp.Id))
+            .ToList();
 
-            List<WorksetId> idsToOpen = new FilteredWorksetCollector(doc)
-                .OfKind(WorksetKind.UserWorkset)
-                .Where(ws => !prefixes
-                    .Any(p => ws.Name
-                        .StartsWith(p, StringComparison.OrdinalIgnoreCase)))
-                .Select(ws => ws.Id)
-                .ToList();
-
-            doc.Close(false);
-
-            WorksetConfiguration worksetConfiguration = new(WorksetConfigurationOption.CloseAllWorksets);
-            worksetConfiguration.Open(idsToOpen);
-            return worksetConfiguration;
-        }
+        worksetConfiguration.Open(idsToOpen);
+        return worksetConfiguration;
     }
 
     public static void UnloadRevitLinks(this ModelPath filePath, string folder, bool isSameFolder = true)

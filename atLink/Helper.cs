@@ -38,11 +38,14 @@ internal static class Helper
     private static void TryCreateLink(Document doc, Entry entry, LinkProps props)
     {
         using BasicFileInfo fileInfo = BasicFileInfo.Extract(entry.Name);
+        bool centralPathAvailable = File.Exists(entry.Name);
 
         using ModelPath linkPath = ModelPathUtils.ConvertUserVisiblePathToModelPath(entry.Name);
 
         using RevitLinkOptions revitLinkOptions = fileInfo.IsWorkshared && 0 != props.WorksetPrefixes.Length
-            ? new RevitLinkOptions(false, linkPath.CloseWorksets(null, props.WorksetPrefixes))
+            ? new RevitLinkOptions(false, linkPath.CloseWorksets(null,
+                centralPathAvailable,
+                props.WorksetPrefixes))
             : new RevitLinkOptions(false);
 
         using Transaction tr = new(doc);

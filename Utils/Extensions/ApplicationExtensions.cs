@@ -5,10 +5,9 @@ namespace AlterTools.Utils.Extensions;
 
 public static class ApplicationExtensions
 {
-    public static Document OpenDocument(this Application app, string filePath, out bool isWorkshared)
+    public static Document OpenDocument(this Application app, string filePath)
     {
         Document doc = null;
-        isWorkshared = false;
 
         try
         {
@@ -23,8 +22,6 @@ public static class ApplicationExtensions
 
                 doc = modelPath.OpenDetached(app,
                     new WorksetConfiguration(WorksetConfigurationOption.OpenAllWorksets));
-
-                isWorkshared = true;
             }
         }
         catch

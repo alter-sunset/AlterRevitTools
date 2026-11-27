@@ -28,7 +28,7 @@ public class Helper(string file, Application app, IConfigParams config, CsvHelpe
 
         try
         {
-            using Document doc = app.OpenDocument(file, out _);
+            using Document doc = app.OpenDocument(file);
             if (doc is null)
             {
                 logger.Error(string.Format(Strings.CantOpenDoc, FileName));

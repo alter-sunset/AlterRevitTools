@@ -12,7 +12,7 @@ public class App : IExternalApplication
 
     public Result OnStartup(UIControlledApplication uiApp)
     {
-        CommandLoader.LoadAll("Commands");
+        _ = CommandLoader.LoadAll("Commands");
 
         try
         {
